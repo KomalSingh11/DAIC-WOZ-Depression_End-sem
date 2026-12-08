@@ -1,0 +1,72 @@
+% =====================================================================================
+%  sample_3 - three slides to paste into the final deck (same preamble / macros as sample_2)
+%  (0) REPLACES slides 3 AND 4 ("Literature Survey (Study A)" + "From Literature to Our Question"): one slide like Study B
+%  (1) REPLACES slide 10: one simple pipeline slide (no separate details slide)
+%  (3) REPLACES slide "Conclusion (Study B)": conclusion of BOTH studies
+% =====================================================================================
+
+% ===================================================================== (0) REPLACES slides 3 AND 4: one literature slide for Study A (like Study B)
+\begin{frame}{Literature Survey (\studyA)}{Four studies that shape our work}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \rowcolors{2}{white}{bgray}
+  \begin{tabular}{@{}>{\bfseries}p{2.4cm}p{3.0cm}p{3.7cm}p{4.4cm}@{}}
+    \rowcolor{bnavy}
+    \textcolor{white}{Area} & \textcolor{white}{\textbf{Paper}} & \textcolor{white}{\textbf{Core idea}} & \textcolor{white}{\textbf{Finding / Our response}}\\
+    Sine-wave speech & Remez et al., Science 1981 & 3 whistles that follow the formants still carry speech & Listening study only $\rightarrow$ we use it as a privacy filter\\
+    Formant coordination & Huang et al., ICASSP 2020 & FVTC features + dilated CNN & No privacy $\rightarrow$ we run it on sine-wave speech\\
+    \textcolor{bred}{Base paper} & \textcolor{bred}{Dumpala et al., SMM 2021} & \textcolor{bred}{Sine-wave speech for private depression detection} & \textcolor{bred}{No training details $\rightarrow$ full rebuild}\\
+    Self-supervised speech & wav2vec 2.0, WavLM, Whisper (2020--23) & Features learned from huge unlabelled audio & Not tried here $\rightarrow$ we compare all three\\
+    \bottomrule
+  \end{tabular}\\[0.6em]
+  {\small\bfseries\color{bred} What was missing}\\[0.3em]
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[rbox=3.4cm, minimum height=0.75cm] (m1) {No training details};
+    \node[rbox=3.4cm, minimum height=0.75cm, right=of m1] (m2) {Never checked if models learn the \emph{speaker}};
+    \node[rbox=3.4cm, minimum height=0.75cm, right=of m2] (m3) {Privacy tested only with a weak attacker};
+  \end{tikzpicture}\\[0.7em]
+  \goalbox[0.8\textwidth]{\textbf{Our question:} can we detect depression from speech \emph{without} relying on who is speaking?}
+\end{frame}
+
+% ===================================================================== (1) REPLACES slide 10: one simple Study A pipeline slide
+\begin{frame}{Our Pipeline (\studyA)}{How the \studyA\ results were obtained}
+  \centering
+  \vspace{0.8em}
+  \begin{tikzpicture}[node distance=0.7cm]
+    \node[font=\small\bfseries, bnavy, text width=2.0cm, align=right] (l1) at (0,0) {Prepare the audio};
+    \node[box=3.0cm, minimum height=0.9cm, right=0.4cm of l1] (a1) {DAIC-WOZ interviews\\ (189 people)};
+    \node[box=3.0cm, minimum height=0.9cm, right=of a1] (a2) {Cut into\\ 5-second pieces};
+    \node[box=3.0cm, minimum height=0.9cm, right=of a2] (a3) {Turn into\\ sine-wave speech};
+    \node[font=\small\bfseries, bgreen, text width=2.0cm, align=right] (l2) at (0,-1.6) {Learn and test};
+    \node[gbox=3.0cm, minimum height=0.9cm, right=0.4cm of l2] (b1) {Features: voice + mouth movement};
+    \node[gbox=3.0cm, minimum height=0.9cm, right=of b1] (b2) {Three models\\ (DNN, CNN, combined)};
+    \node[gbox=3.0cm, minimum height=0.9cm, right=of b2] (b3) {Test on new people:\\ depression + privacy};
+    \draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+    \draw[arr] (a3.south) -- ++(0,-0.3) -| (b1.north);
+    \draw[arr, bgreen] (b1) -- (b2); \draw[arr, bgreen] (b2) -- (b3);
+    \node[dbox=10.4cm, below=0.6cm of b2] (r)
+      {Settings chosen on validation people \quad$\bullet$\quad test people used only once \quad$\bullet$\quad 5 runs averaged};
+  \end{tikzpicture}\\[0.8em]
+  {\footnotesize Extension: the same pieces also go through three pretrained speech models (wav2vec 2.0, Whisper, WavLM).}
+\end{frame}
+
+% ===================================================================== (3) Conclusion of both studies (replaces "Conclusion (Study B)")
+\begin{frame}{Conclusion}{What both studies show}
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[node distance=0.25cm]
+    \node[font=\small\bfseries, bnavy, text width=1.3cm, align=right] (la) at (0,0) {Study A};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=0.3cm of la] (a1) {\textbf{Reproduced}\\ Privacy: speaker EER 7.65\,\% vs 8.05\,\%};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of a1] (a2) {\textbf{Not reproduced}\\ Depression: UAR 0.42--0.56 (chance)};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=of a2] (a3) {\textbf{Extended}\\ WavLM: UAR 0.55, best of Study A};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of a3] (a4) {\textbf{Limit}\\ Smart attacker still finds the speaker};
+    \node[font=\small\bfseries, bnavy, text width=1.3cm, align=right] (lb) at (0,-1.45) {Study B};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=0.3cm of lb] (b1) {\textbf{Reproduced}\\ OpenSMILE results, within 0.01 BA};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of b1] (b2) {\textbf{Not reproduced}\\ ECAPA gain: fails on unseen speakers};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=of b2] (b3) {\textbf{Extended}\\ XLS-R layer 8: BA 0.61, best result};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of b3] (b4) {\textbf{Limit}\\ PHQ-8 regression close to the mean};
+  \end{tikzpicture}\\[1.0em]
+  \goalbox[0.85\textwidth]{\textbf{Together:} speaker-identity features (GE2E, ECAPA) fail on new speakers, while \textbf{self-supervised speech models}
+  (WavLM, XLS-R) carry the best --- but still modest --- depression information. Speaker-independent testing is essential.}
+\end{frame}

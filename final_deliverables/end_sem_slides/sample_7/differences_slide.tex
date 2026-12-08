@@ -1,0 +1,18 @@
+% =====================================================================================
+%  sample_7 - REPLACES slide 14 'Differences from the Paper and Why (Study A)': last row (Paper's Table 2) removed
+% =====================================================================================
+\begin{frame}{Differences from the Paper and Why (\studyA)}
+  \vspace{0.4em}
+  \centering\small
+  \renewcommand{\arraystretch}{1.25}
+  \rowcolors{2}{white}{bgray}
+  \begin{tabular}{@{}p{3.6cm}p{9.2cm}@{}}
+    \rowcolor{bnavy}\textcolor{white}{\textbf{Difference}} & \textcolor{white}{\textbf{Why}}\\
+    Speaker encoder & authors' GE2E model is not public $\rightarrow$ used Resemblyzer\\
+    Training settings & optimiser, learning rate, epochs and model choice not reported\\
+    Segment count & cutting rule not described: 13\,364 vs 13\,386\\
+    Depression results & our models learn the speakers, not depression\\
+    F1(D) only in paper & can be high for a useless model $\rightarrow$ we added UAR\\
+    \bottomrule
+  \end{tabular}
+\end{frame}

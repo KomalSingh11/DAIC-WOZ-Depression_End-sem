@@ -1,0 +1,109 @@
+% =====================================================================================
+%  BTP End-Semester Presentation -- sample_2 (16:9, official navy + gold colours)
+%  pdfLaTeX / Overleaf.  Charts are pre-rendered images in figures/ (fast compile).
+%  Study A (Komal Singh): filled in.   Study B (Isha Singh): slides marked "TO BE FILLED".
+% =====================================================================================
+\documentclass[10pt,aspectratio=169,xcolor=table]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{FiraSans}   % modern presentation font (pdfLaTeX)
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- official palette: deep navy + gold, teal / crimson accents ----------
+\definecolor{bnavy}{RGB}{12,40,78}
+\definecolor{bgold}{RGB}{201,151,46}
+\definecolor{bgreen}{RGB}{18,112,102}
+\definecolor{bplum}{RGB}{96,64,150}
+\definecolor{bred}{RGB}{166,38,48}
+\definecolor{bgray}{RGB}{236,241,247}
+
+% ---------- look: full-width navy title bar, gold accents, page number only ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=bnavy}
+\setbeamercolor{frametitle}{bg=bnavy,fg=white}
+\setbeamercolor{framesubtitle}{fg=bgold!45!white}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamertemplate{frametitle}[default][left]
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamercolor{itemize item}{fg=bgold}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=bnavy,fg=white}
+\setbeamercolor{block body}{bg=bgray,fg=black}
+\setbeamercolor{block title alerted}{bg=bred,fg=white}
+\setbeamercolor{block body alerted}{bg=bgray,fg=black}
+\setbeamercolor{block title example}{bg=bgreen,fg=white}
+\setbeamercolor{block body example}{bg=bgray,fg=black}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+% thin gold line at the bottom of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}\useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+    \fill[bgold] (0,0) rectangle (\paperwidth,0.09cm);
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{\hfill{\color{bnavy}\scriptsize\bfseries\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.8em}}
+
+% ---------- helpers ----------
+\newcommand{\hg}[1]{\textcolor{bgreen}{\textbf{#1}}}
+\newcommand{\hp}[1]{\textcolor{bplum}{\textbf{#1}}}
+\newcommand{\hr}[1]{\textcolor{bred}{\textbf{#1}}}
+\newcommand{\studyA}{\textbf{Study A}}   % takes the colour of its surroundings (white in title bars)
+\newcommand{\studyB}{\textbf{Study B}}
+\newcommand{\goalbox}[2][0.7\textwidth]{%
+  \begin{tikzpicture}\node[fill=bgold!14, text width=#1, inner sep=6pt, align=left, font=\small] (gb)
+  {\textcolor{bnavy}{$\blacktriangleright$}~#2};\fill[bgold] (gb.north west) rectangle ([xshift=3pt]gb.south west);\end{tikzpicture}}
+\newcommand{\placeholderB}[1]{%
+  \vfill\begin{center}\fcolorbox{bred}{white}{\begin{minipage}{0.8\textwidth}\centering\vspace{1.2em}
+  {\large\textcolor{bred}{\textbf{STUDY B -- TO BE FILLED (Isha Singh)}}}\\[0.6em]
+  \small #1\vspace{1.2em}\end{minipage}}\end{center}\vfill}
+\tikzset{
+  box/.style ={rectangle, rounded corners=3pt, draw=bnavy, fill=bnavy!7, text width=#1, align=center,
+               font=\scriptsize, inner sep=3pt, minimum height=0.6cm},
+  box/.default=2.6cm,
+  dbox/.style={box=#1, fill=bnavy, text=white, font=\scriptsize\bfseries},
+  dbox/.default=2.6cm,
+  rbox/.style={box=#1, fill=bred!8, draw=bred},
+  rbox/.default=2.6cm,
+  gbox/.style={box=#1, fill=bgreen!10, draw=bgreen},
+  gbox/.default=2.6cm,
+  arr/.style ={-{Stealth[length=2mm]}, thick, bnavy},
+}
+
+\begin{document}
+
+% =====================================================================================
+%  sample_6 - REPLACES the "Future Work" slide. Only the Study A list changes;
+%  the Study B list is Isha's text, unchanged (in Overleaf you can replace just the Study A items).
+% =====================================================================================
+\begin{frame}{Future Work}
+  \vspace{0.6em}
+  \begin{columns}[T]
+  \begin{column}{0.53\textwidth}
+  \begin{block}{Study A}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item One pooled sample per person (no speaker shortcut)
+      \item Cross-validation over all 189 speakers
+      \item Test on the larger E-DAIC dataset
+      \item Run Study B's best model on sine-wave speech (link to Study B)
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+  \begin{block}{Study B}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item Fine-tune XLS-R / WavLM instead of frozen features
+      \item Combine speech with the transcript text
+      \item Learn speaker-invariant features (Ravi et al.)
+      \item Test on DAIC-WOZ and with more speakers
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

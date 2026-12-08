@@ -1,0 +1,29 @@
+% =====================================================================================
+%  sample_6 - REPLACES the "Future Work" slide. Only the Study A list changes;
+%  the Study B list is Isha's text, unchanged (in Overleaf you can replace just the Study A items).
+% =====================================================================================
+\begin{frame}{Future Work}
+  \vspace{0.6em}
+  \begin{columns}[T]
+  \begin{column}{0.53\textwidth}
+  \begin{block}{Study A}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item One pooled sample per person (no speaker shortcut)
+      \item Cross-validation over all 189 speakers
+      \item Test on the larger E-DAIC dataset
+      \item Run Study B's best model on sine-wave speech (link to Study B)
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+  \begin{block}{Study B}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item Fine-tune XLS-R / WavLM instead of frozen features
+      \item Combine speech with the transcript text
+      \item Learn speaker-invariant features (Ravi et al.)
+      \item Test on DAIC-WOZ and with more speakers
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \end{columns}
+\end{frame}

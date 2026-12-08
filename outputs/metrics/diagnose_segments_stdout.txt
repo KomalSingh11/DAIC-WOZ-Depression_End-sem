@@ -1,0 +1,44 @@
+
+speaker labels found in transcripts: {'ellie': 14999, 'participant': 32401}
+rows with NaN time: 0  rows with stop<=start: 0
+rows containing 'scrubbed' (anonymised/muted text): {'train': 45, 'dev': 14, 'test': 24}
+
+====================================================================================================
+rule                                                       train     dev    test    total   sum|diff|
+====================================================================================================
+PAPER                                                       7255    2548    3583    13386
+A current code (whole long resp; 5.0s cut of merged)        5993    2599    3316    11908   1580
+B long whole + merge short, span, drop leftover             5879    2483    3235    11597   1789
+C same as B, merged length = sum of speech time             4993    2020    2743     9756   3630
+D long resp cut into 5s chunks + merge short                6265    2576    3399    12240   1202
+E accumulate w/ carry inside a turn-group                   6845    2780    3739    13364   798
+F floor(total participant speech / 5s)                      9222    3498    4790    17510   4124
+====================================================================================================
+Ratios (rule / paper) per split, to see whether any rule is a uniform rescaling:
+  A current code (whole long resp; 5.0s cut of merged)     train=0.826  dev=1.020  test=0.925
+  B long whole + merge short, span, drop leftover          train=0.810  dev=0.974  test=0.903
+  C same as B, merged length = sum of speech time          train=0.688  dev=0.793  test=0.766
+  D long resp cut into 5s chunks + merge short             train=0.864  dev=1.011  test=0.949
+  E accumulate w/ carry inside a turn-group                train=0.943  dev=1.091  test=1.044
+  F floor(total participant speech / 5s)                   train=1.271  dev=1.373  test=1.337
+
+participants with 0 segments under current code: [385]
+
+--- transcript of participant 385: 125 rows; columns=['start_time', 'stop_time', 'speaker', 'value']
+    start_time  stop_time      speaker                                                                                                                                                                                                                                                                                                                                                                   value
+0       10.000     11.020  Participant                                                                                                                                                                                                                                                                                                                                                                  <sync>
+1       26.012     47.552        Ellie  IntroV4Confirmation (hi i'm ellie thanks for coming in today i was created to talk to people in a safe and secure environment i'm not a therapist but i'm here to learn about people and would love to learn about you i'll ask a few questions to get us started and please feel free to tell me anything your answers are totally confidential are you ok with this)
+2       48.240     48.960  Participant                                                                                                                                                                                                                                                                                                                                                                     yes
+3       49.267     49.727        Ellie                                                                                                                                                                                                                                                                                                                                                     okay_confirm (okay)
+4       51.497     53.767        Ellie                                                                                                                                                                                                                                                                                                                                 how_doingV (so how are you doing today)
+5       55.330     56.370  Participant                                                                                                                                                                                                                                                                                                                                                        good how are you
+6       57.342     58.852        Ellie                                                                                                                                                                                                                                                                                                                                         great_thanks (i'm great thanks)
+7       60.082     61.402        Ellie                                                                                                                                                                                                                                                                                                                        where_originally (where are you from originally)
+8       63.470     64.380  Participant                                                                                                                                                                                                                                                                                                                                                             los angeles
+9       64.858     65.448        Ellie                                                                                                                                                                                                                                                                                                                                                         really (really)
+10      67.335     69.445        Ellie                                                                                                                                                                                                                                                                                                          like_about_LA (what are some things you really like about l_a)
+11      72.110     73.040  Participant                                                                                                                                                                                                                                                                                                                                                              uh weather
+speaker value counts: {'Ellie': 70, 'Participant': 55}
+
+total participant speech time per participant (s): min=62 median=431 mean=466 max=1283
+whole corpus participant speech = 24.45 h  (13386 segments x 5 s = 18.59 h)

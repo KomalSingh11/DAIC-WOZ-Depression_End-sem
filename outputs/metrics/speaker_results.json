@@ -1,0 +1,95 @@
+{
+  "protocol": {
+    "train_segments_per_speaker": 25,
+    "test_segments_per_speaker": 15,
+    "seed": 42,
+    "split_meta": {
+      "speakers_used": 188,
+      "speakers_skipped": 0,
+      "scaled_speakers": 48
+    },
+    "metric": "EER (multiclass posteriors; see ASSUMPTIONS)"
+  },
+  "representations": {
+    "speech": {
+      "matched": {
+        "logistic_eer": 0.04055693485373987,
+        "dnn_eer": 0.028153691635327965
+      },
+      "unmatched": null,
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    },
+    "sine_F1": {
+      "matched": {
+        "logistic_eer": 0.2580146040880588,
+        "dnn_eer": 0.24443681132244882
+      },
+      "unmatched": {
+        "logistic_eer": 0.44320504816175166,
+        "dnn_eer": 0.46932807413547933,
+        "n_test": 2561
+      },
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    },
+    "sine_F2": {
+      "matched": {
+        "logistic_eer": 0.3572520343198157,
+        "dnn_eer": 0.36577874201045296
+      },
+      "unmatched": {
+        "logistic_eer": 0.47906587291478303,
+        "dnn_eer": 0.4999394454455667,
+        "n_test": 2561
+      },
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    },
+    "sine_F3": {
+      "matched": {
+        "logistic_eer": 0.2812477161536582,
+        "dnn_eer": 0.2803863798190463
+      },
+      "unmatched": {
+        "logistic_eer": 0.47632003708444437,
+        "dnn_eer": 0.4903446807000107,
+        "n_test": 2561
+      },
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    },
+    "sine_F1F2": {
+      "matched": {
+        "logistic_eer": 0.20569546905766672,
+        "dnn_eer": 0.19631264525262737
+      },
+      "unmatched": {
+        "logistic_eer": 0.38269329953414755,
+        "dnn_eer": 0.4118116878642408,
+        "n_test": 2561
+      },
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    },
+    "sine_F1F2F3": {
+      "matched": {
+        "logistic_eer": 0.1689858364985269,
+        "dnn_eer": 0.14962612782857634
+      },
+      "unmatched": {
+        "logistic_eer": 0.31899408444645827,
+        "dnn_eer": 0.38500272495494947,
+        "n_test": 2561
+      },
+      "n_speakers": 188,
+      "n_train": 4269,
+      "n_test": 2561
+    }
+  }
+}

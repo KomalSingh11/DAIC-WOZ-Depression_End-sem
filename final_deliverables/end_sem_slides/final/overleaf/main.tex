@@ -1,0 +1,485 @@
+% =====================================================================================
+%  BTP End-Semester Presentation -- FINAL deck (24 slides), Overleaf project
+%  pdfLaTeX / Overleaf.  Charts are pre-rendered images in figures/ (fast compile).
+%  Study A (Komal Singh): filled in.   Study B (Isha Singh): slides marked "TO BE FILLED".
+% =====================================================================================
+\documentclass[10pt,aspectratio=169,xcolor=table]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{FiraSans}   % modern presentation font (pdfLaTeX)
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- official palette: deep navy + gold, teal / crimson accents ----------
+\definecolor{bnavy}{RGB}{12,40,78}
+\definecolor{bgold}{RGB}{201,151,46}
+\definecolor{bgreen}{RGB}{18,112,102}
+\definecolor{bplum}{RGB}{96,64,150}
+\definecolor{bred}{RGB}{166,38,48}
+\definecolor{bgray}{RGB}{236,241,247}
+
+% ---------- look: full-width navy title bar, gold accents, page number only ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=bnavy}
+\setbeamercolor{frametitle}{bg=bnavy,fg=white}
+\setbeamercolor{framesubtitle}{fg=bgold!45!white}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamertemplate{frametitle}[default][left]
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamercolor{itemize item}{fg=bgold}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=bnavy,fg=white}
+\setbeamercolor{block body}{bg=bgray,fg=black}
+\setbeamercolor{block title alerted}{bg=bred,fg=white}
+\setbeamercolor{block body alerted}{bg=bgray,fg=black}
+\setbeamercolor{block title example}{bg=bgreen,fg=white}
+\setbeamercolor{block body example}{bg=bgray,fg=black}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+% thin gold line at the bottom of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}\useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+    \fill[bgold] (0,0) rectangle (\paperwidth,0.09cm);
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{\hfill{\color{bnavy}\scriptsize\bfseries\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.8em}}
+
+% ---------- helpers ----------
+\newcommand{\hg}[1]{\textcolor{bgreen}{\textbf{#1}}}
+\newcommand{\hp}[1]{\textcolor{bplum}{\textbf{#1}}}
+\newcommand{\hr}[1]{\textcolor{bred}{\textbf{#1}}}
+\newcommand{\studyA}{\textbf{Study A}}   % takes the colour of its surroundings (white in title bars)
+\newcommand{\studyB}{\textbf{Study B}}
+\newcommand{\goalbox}[2][0.7\textwidth]{%
+  \begin{tikzpicture}\node[fill=bgold!14, text width=#1, inner sep=6pt, align=left, font=\small] (gb)
+  {\textcolor{bnavy}{$\blacktriangleright$}~#2};\fill[bgold] (gb.north west) rectangle ([xshift=3pt]gb.south west);\end{tikzpicture}}
+\newcommand{\placeholderB}[1]{%
+  \vfill\begin{center}\fcolorbox{bred}{white}{\begin{minipage}{0.8\textwidth}\centering\vspace{1.2em}
+  {\large\textcolor{bred}{\textbf{STUDY B -- TO BE FILLED (Isha Singh)}}}\\[0.6em]
+  \small #1\vspace{1.2em}\end{minipage}}\end{center}\vfill}
+\tikzset{
+  box/.style ={rectangle, rounded corners=3pt, draw=bnavy, fill=bnavy!7, text width=#1, align=center,
+               font=\scriptsize, inner sep=3pt, minimum height=0.6cm},
+  box/.default=2.6cm,
+  dbox/.style={box=#1, fill=bnavy, text=white, font=\scriptsize\bfseries},
+  dbox/.default=2.6cm,
+  rbox/.style={box=#1, fill=bred!8, draw=bred},
+  rbox/.default=2.6cm,
+  gbox/.style={box=#1, fill=bgreen!10, draw=bgreen},
+  gbox/.default=2.6cm,
+  arr/.style ={-{Stealth[length=2mm]}, thick, bnavy},
+}
+
+\begin{document}
+
+% ===================================================================== slide 1: original page 1
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=1]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 2: original page 2
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=2]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 3: changed slide (LaTeX)
+\begin{frame}{Literature Survey (\studyA)}{Four studies that shape our work}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \rowcolors{2}{white}{bgray}
+  \begin{tabular}{@{}>{\bfseries}p{2.4cm}p{3.0cm}p{3.7cm}p{4.4cm}@{}}
+    \rowcolor{bnavy}
+    \textcolor{white}{Area} & \textcolor{white}{\textbf{Paper}} & \textcolor{white}{\textbf{Core idea}} & \textcolor{white}{\textbf{Finding / Our response}}\\
+    Sine-wave speech & Remez et al., Science 1981 & 3 whistles that follow the formants still carry speech & Listening study only $\rightarrow$ we use it as a privacy filter\\
+    Formant coordination & Huang et al., ICASSP 2020 & FVTC features + dilated CNN & No privacy $\rightarrow$ we run it on sine-wave speech\\
+    \textcolor{bred}{Base paper} & \textcolor{bred}{Dumpala et al., SMM 2021} & \textcolor{bred}{Sine-wave speech for private depression detection} & \textcolor{bred}{No training details $\rightarrow$ full rebuild}\\
+    Self-supervised speech & wav2vec 2.0, WavLM, Whisper (2020--23) & Features learned from huge unlabelled audio & Not tried here $\rightarrow$ we compare all three\\
+    \bottomrule
+  \end{tabular}\\[0.6em]
+  {\small\bfseries\color{bred} What was missing}\\[0.3em]
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[rbox=3.4cm, minimum height=0.75cm] (m1) {No training details};
+    \node[rbox=3.4cm, minimum height=0.75cm, right=of m1] (m2) {Never checked if models learn the \emph{speaker}};
+    \node[rbox=3.4cm, minimum height=0.75cm, right=of m2] (m3) {Privacy tested only with a weak attacker};
+  \end{tikzpicture}\\[0.7em]
+  \goalbox[0.8\textwidth]{\textbf{Our question:} can we detect depression from speech \emph{without} relying on who is speaking?}
+\end{frame}
+
+% ===================================================================== slide 4: original page 5
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=5]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 5: original page 6
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=6]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 6: original page 7
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=7]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 7: original page 8
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=8]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 8: original page 9
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=9]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 9: changed slide (LaTeX)
+\begin{frame}{Our Pipeline and Models (\studyA)}{How the \studyA\ results were obtained}
+  \centering
+  \vspace{0.3em}
+  % ---------------- pipeline
+  \begin{tikzpicture}[node distance=0.32cm]
+    \node[box=2.25cm, minimum height=0.85cm] (p1) {DAIC-WOZ interviews\\ (189 people)};
+    \node[box=2.25cm, minimum height=0.85cm, right=of p1] (p2) {Cut into\\ 5-second pieces};
+    \node[box=2.25cm, minimum height=0.85cm, right=of p2] (p3) {Turn into\\ sine-wave speech};
+    \node[gbox=2.25cm, minimum height=0.85cm, right=of p3] (p4) {Features: GE2E (256), FVTC (9 $\times$ 101)};
+    \node[gbox=2.25cm, minimum height=0.85cm, right=of p4] (p5) {Test on new people: depression + privacy};
+    \draw[arr] (p1) -- (p2); \draw[arr] (p2) -- (p3); \draw[arr] (p3) -- (p4); \draw[arr] (p4) -- (p5);
+  \end{tikzpicture}\\[0.5em]
+  % ---------------- models
+  \begin{columns}[T]
+  \begin{column}{0.55\textwidth}
+  \begin{block}{Depression models (as in the paper)}
+    \scriptsize
+    \begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
+      \textbf{DNN} & 256 $\rightarrow$ 128 $\rightarrow$ 128 $\rightarrow$ 128 $\rightarrow$ 2\\[0.15em]
+      \textbf{Dilated CNN} & 9 $\times$ 101 $\rightarrow$ 4 dilated convs (1, 3, 7, 15) $\rightarrow$\\
+                           & 2 convs + dropout 0.4 $\rightarrow$ 32 $\rightarrow$ 32 $\rightarrow$ 2\\[0.15em]
+      \textbf{Combined} & DNN part (128) + CNN part (32) $\rightarrow$ 160 $\rightarrow$ 2\\
+    \end{tabular}\\[0.3em]
+    {\scriptsize Training: Adam (lr 0.00003), batch 16, up to 200 epochs, early stopping.}
+  \end{block}
+  \end{column}
+  \begin{column}{0.41\textwidth}
+  \begin{block}{Speaker identification (privacy test)}
+    \scriptsize
+    \begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
+      \textbf{Logistic regression} & 256 $\rightarrow$ 188 speakers\\[0.15em]
+      \textbf{Speaker DNN} & 256 $\rightarrow$ 128 $\rightarrow$ 64 $\rightarrow$ 128 $\rightarrow$ 188\\
+    \end{tabular}\\[0.3em]
+    {\scriptsize 25 pieces to train, 15 to test per speaker.\\ Score = EER (higher = more private).}
+  \end{block}
+  \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{tikzpicture}
+    \node[dbox=11.5cm] {Settings chosen on validation people \quad$\bullet$\quad test people used only once \quad$\bullet$\quad 5 runs averaged};
+  \end{tikzpicture}
+\end{frame}
+
+% ===================================================================== slide 10: original page 11
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=11]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 11: original page 12
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=12]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 12: changed slide (LaTeX)
+\begin{frame}{Results (\studyA): Is Sine-Wave Speech Really Private?}{The paper's test vs.\ our stronger test (sine-wave speech, 3 tones)}
+  \centering
+  \vspace{0.3em}
+  \begin{tikzpicture}[cell/.style={text width=4.6cm, minimum height=1.3cm, align=center, font=\small, rounded corners=3pt, inner sep=4pt}]
+    \node[font=\small\bfseries, bnavy] at (3.3,0.95) {Can a machine read the words?};
+    \node[font=\small\bfseries, bnavy] at (8.4,0.95) {Can it tell who is speaking?};
+    \node[font=\small\bfseries, bnavy, text width=2.2cm, align=right] at (-0.6,0) {Paper's test};
+    \node[font=\small\bfseries, bred, text width=2.2cm, align=right] at (-0.6,-1.6) {Our stronger test};
+    \node[cell, fill=bgreen!10, draw=bgreen] at (3.3,0)
+      {Old recogniser (Kaldi):\\ \textbf{98\,\%} of words wrong\\ \hg{Words hidden}};
+    \node[cell, fill=bgreen!10, draw=bgreen] at (8.4,0)
+      {Attacker trained on normal speech:\\ error \textbf{36--48\,\%} ($\approx$ guessing)\\ \hg{Speaker hidden}};
+    \node[cell, fill=bred!8, draw=bred] at (3.3,-1.6)
+      {Modern recogniser (Whisper):\\ \textbf{88.5\,\%} of words wrong\\ \hr{About 1 word in 10 comes back}};
+    \node[cell, fill=bred!8, draw=bred] at (8.4,-1.6)
+      {Attacker trained on sine-wave speech:\\ right person \textbf{40--71\,\%} of the time\\ \hr{Speaker found} (guessing: 0.5\,\%)};
+  \end{tikzpicture}\\[0.7em]
+  \goalbox[0.82\textwidth]{Sine-wave speech protects privacy \textbf{only against tools that were not trained for it}.}\\[0.3em]
+  {\scriptsize Words wrong = word error rate (100\,\% = nothing understood). Speaker error = EER (50\,\% = guessing).}
+\end{frame}
+
+% ===================================================================== slide 13: original page 14
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=14]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 14: changed slide (LaTeX)
+\begin{frame}{Differences from the Paper and Why (\studyA)}
+  \vspace{0.4em}
+  \centering\small
+  \renewcommand{\arraystretch}{1.25}
+  \rowcolors{2}{white}{bgray}
+  \begin{tabular}{@{}p{3.6cm}p{9.2cm}@{}}
+    \rowcolor{bnavy}\textcolor{white}{\textbf{Difference}} & \textcolor{white}{\textbf{Why}}\\
+    Speaker encoder & authors' GE2E model is not public $\rightarrow$ used Resemblyzer\\
+    Training settings & optimiser, learning rate, epochs and model choice not reported\\
+    Segment count & cutting rule not described: 13\,364 vs 13\,386\\
+    Depression results & our models learn the speakers, not depression\\
+    F1(D) only in paper & can be high for a useless model $\rightarrow$ we added UAR\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ===================================================================== slide 15: original page 16
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=16]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 16: original page 17
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=17]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 17: original page 18
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=18]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 18: original page 19
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=19]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 19: original page 20
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=20]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 20: original page 21
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=21]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 21: original page 22
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=22]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+% ===================================================================== slide 22: changed slide (LaTeX)
+\begin{frame}{Conclusion}{What both studies show}
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[node distance=0.25cm]
+    \node[font=\small\bfseries, bnavy, text width=1.3cm, align=right] (la) at (0,0) {Study A};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=0.3cm of la] (a1) {\textbf{Reproduced}\\ Privacy: speaker EER 7.65\,\% vs 8.05\,\%};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of a1] (a2) {\textbf{Not reproduced}\\ Depression: UAR 0.42--0.56 (chance)};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=of a2] (a3) {\textbf{Extended}\\ WavLM: UAR 0.55, best of Study A};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of a3] (a4) {\textbf{Limit}\\ Smart attacker still finds the speaker};
+    \node[font=\small\bfseries, bnavy, text width=1.3cm, align=right] (lb) at (0,-1.45) {Study B};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=0.3cm of lb] (b1) {\textbf{Reproduced}\\ OpenSMILE results, within 0.01 BA};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of b1] (b2) {\textbf{Not reproduced}\\ ECAPA gain: fails on unseen speakers};
+    \node[gbox=2.55cm, minimum height=1.0cm, right=of b2] (b3) {\textbf{Extended}\\ XLS-R layer 8: BA 0.61, best result};
+    \node[rbox=2.55cm, minimum height=1.0cm, right=of b3] (b4) {\textbf{Limit}\\ PHQ-8 regression close to the mean};
+  \end{tikzpicture}\\[1.0em]
+  \goalbox[0.85\textwidth]{\textbf{Together:} speaker-identity features (GE2E, ECAPA) fail on new speakers, while \textbf{self-supervised speech models}
+  (WavLM, XLS-R) carry the best --- but still modest --- depression information. Speaker-independent testing is essential.}
+\end{frame}
+
+% ===================================================================== slide 23: changed slide (LaTeX)
+\begin{frame}{Future Work}
+  \vspace{0.6em}
+  \begin{columns}[T]
+  \begin{column}{0.53\textwidth}
+  \begin{block}{Study A}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item One pooled sample per person (no speaker shortcut)
+      \item Cross-validation over all 189 speakers
+      \item Test on the larger E-DAIC dataset
+      \item Run Study B's best model on sine-wave speech (link to Study B)
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+  \begin{block}{Study B}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.25em}
+      \item Fine-tune XLS-R / WavLM instead of frozen features
+      \item Combine speech with the transcript text
+      \item Learn speaker-invariant features (Ravi et al.)
+      \item Test on DAIC-WOZ and with more speakers
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== slide 24: original page 25
+{\setbeamertemplate{background}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=\paperheight, page=25]{original_slides.pdf}};
+    \begin{scope}[shift={(current page.south west)}]
+      \fill[white] (400pt, 2.72pt) rectangle (450.5pt, 11.32pt);   % hide the old "x / 25"
+      \node[anchor=base east, inner sep=0, font=\scriptsize\bfseries, text=bnavy] at (447.56pt, 4.57pt)
+        {\insertframenumber\,/\,\inserttotalframenumber};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}}
+
+\end{document}

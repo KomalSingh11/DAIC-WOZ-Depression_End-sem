@@ -1,0 +1,109 @@
+# Paths (dataset is NEVER copied or modified)
+dataset_root: /home/lokesh/DAIC-WOZ
+project_root: /home/lokesh/DAIC-WOZ-Depression
+cache_dir: /home/lokesh/DAIC-WOZ-Depression/data_cache_ruleE
+output_dir: /home/lokesh/DAIC-WOZ-Depression/outputs_ruleE
+
+# Official AVEC2017 splits live inside the dataset root
+train_csv: train_split_Depression_AVEC2017.csv
+dev_csv: dev_split_Depression_AVEC2017.csv
+# AVEC2017 test CSV has no PHQ labels; use full_test_split.csv (same IDs + labels)
+test_csv: full_test_split.csv
+
+# Audio / STFT / formant settings (paper Section 3)
+sample_rate: 16000
+frame_ms: 50.0
+hop_ms: 12.5
+n_fft: 1024
+n_formants: 3
+
+# Segmentation (paper Section 4)
+min_segment_sec: 5.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# subset:
+#   enabled: false
+#   # Small stratified-ish subset of official splits
+#   # Mix of control / depressed from official partitions (small smoke-test subset)
+#   train_ids: [303, 304, 319, 320]
+#   dev_ids: [302, 335]
+#   test_ids: [300, 308]
+#   max_segments_per_participant: 8
+
+subset:
+  enabled: false
+  # Small stratified-ish subset of official splits
+  # Mix of control / depressed from official partitions (small smoke-test subset)
+  train_ids: [303, 304]
+  dev_ids: [302]
+  test_ids: [300]
+  max_segments_per_participant: 2
+
+# Full-run overrides (set subset.enabled: false and raise these)
+full:
+  max_segments_per_participant: null
+
+# Representations to generate
+representations:
+  - speech
+  - sine_F1
+  - sine_F2
+  - sine_F3
+  - sine_F1F2
+  - sine_F1F2F3
+
+# Depression label: PHQ-8 >= 10 -> depressed (paper Section 4)
+phq8_threshold: 10
+
+# Training
+seed: 42
+batch_size: 16
+epochs: 200
+learning_rate: 0.00003
+early_stop_patience: 50
+use_class_weights: false
+fc_l2_lambda: 0.01
+device: cpu
+
+# Speaker classification (paper Section 5.1)
+# Full protocol: 25 train + 15 test segments randomly per speaker (189 speakers).
+# Subset smoke tests with fewer segments auto-scale (see run_speaker_clf.py).
+speaker_clf:
+  train_segments_per_speaker: 25
+  test_segments_per_speaker: 15
+  seed: 42
+  learning_rate: 0.001
+  # Smoke-test epochs for DNN (full run can raise this)
+  epochs: 200
+
+# FVTC-Formants (Huang et al. 2020; paper Section 5.2)
+# ASSUMPTION: delays 0..15 frames; pairwise delayed correlations of F1/F2/F3
+fvtc:
+  max_delay: 100
+  window_frames: 80
+  hop_frames: 40
+
+# Speaker embeddings
+# Paper uses GE2E d-vectors (256-D) pretrained on LibriSpeech+VoxCeleb.
+# We use Resemblyzer (GE2E implementation, 256-D). Documented in README.
+embedding_dim: 256
+
+feature_dir: /home/lokesh/DAIC-WOZ-Depression/data_cache_ruleE/features

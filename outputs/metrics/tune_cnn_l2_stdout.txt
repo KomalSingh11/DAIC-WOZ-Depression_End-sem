@@ -1,0 +1,98 @@
+/home/lokesh/DAIC-WOZ-Depression/.venv/lib/python3.10/site-packages/torch/cuda/__init__.py:188: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+rep=speech train=5993 dev=2599 fvtc=(9,101) batch=16 class_weights=False dropout=0.4 seed=42
+dev reference: majority(all control) acc=0.595  macro-F1=0.373
+
+######## l2=0  lr=0.0003 ########
+Class weights: none (plain cross-entropy)
+Epoch 01 | train_loss=0.6089 | train_acc=0.7065 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 02 | train_loss=0.6057 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 03 | train_loss=0.6050 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 04 | train_loss=0.6045 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 05 | train_loss=0.6042 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 06 | train_loss=0.6037 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 07 | train_loss=0.6019 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 08 | train_loss=0.6030 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 09 | train_loss=0.6029 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 10 | train_loss=0.6012 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 11 | train_loss=0.6016 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 12 | train_loss=0.6027 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 13 | train_loss=0.6008 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 14 | train_loss=0.5994 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 15 | train_loss=0.6010 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Early stopping at epoch 16 (best val_F1_D=0.0000)
+Restored best model: val_F1_D=0.0000, val_acc=0.5952
+>>> l2=0 lr=0.0003  DEV segment: F1_D=0.000 F1_C=0.746 Acc=0.595 macro=0.373 | participant: F1_D=0.000 F1_C=0.793 Acc=0.657
+
+######## l2=0  lr=0.0001 ########
+Class weights: none (plain cross-entropy)
+Epoch 01 | train_loss=0.6123 | train_acc=0.7050 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 02 | train_loss=0.6048 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 03 | train_loss=0.6042 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 04 | train_loss=0.6033 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 05 | train_loss=0.6034 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 06 | train_loss=0.6023 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 07 | train_loss=0.6019 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 08 | train_loss=0.6023 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 09 | train_loss=0.6011 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 10 | train_loss=0.6005 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 11 | train_loss=0.5999 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 12 | train_loss=0.6008 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 13 | train_loss=0.6001 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 14 | train_loss=0.5990 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 15 | train_loss=0.5993 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Early stopping at epoch 16 (best val_F1_D=0.0000)
+Restored best model: val_F1_D=0.0000, val_acc=0.5952
+>>> l2=0 lr=0.0001  DEV segment: F1_D=0.000 F1_C=0.746 Acc=0.595 macro=0.373 | participant: F1_D=0.000 F1_C=0.793 Acc=0.657
+
+######## l2=0.001  lr=0.0003 ########
+Class weights: none (plain cross-entropy)
+L2 (lambda=0.001) on 2 FC weight tensors
+Epoch 01 | train_loss=0.6092 | train_acc=0.7065 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 02 | train_loss=0.6054 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 03 | train_loss=0.6055 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 04 | train_loss=0.6041 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 05 | train_loss=0.6043 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 06 | train_loss=0.6036 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 07 | train_loss=0.6018 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 08 | train_loss=0.6033 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 09 | train_loss=0.6029 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 10 | train_loss=0.6018 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 11 | train_loss=0.6025 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 12 | train_loss=0.6025 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 13 | train_loss=0.6016 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 14 | train_loss=0.6001 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 15 | train_loss=0.6000 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Early stopping at epoch 16 (best val_F1_D=0.0000)
+Restored best model: val_F1_D=0.0000, val_acc=0.5952
+>>> l2=0.001 lr=0.0003  DEV segment: F1_D=0.000 F1_C=0.746 Acc=0.595 macro=0.373 | participant: F1_D=0.000 F1_C=0.793 Acc=0.657
+
+######## l2=0.001  lr=0.0001 ########
+Class weights: none (plain cross-entropy)
+L2 (lambda=0.001) on 2 FC weight tensors
+Epoch 01 | train_loss=0.6123 | train_acc=0.7050 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 02 | train_loss=0.6051 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 03 | train_loss=0.6037 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 04 | train_loss=0.6038 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 05 | train_loss=0.6032 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 06 | train_loss=0.6020 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 07 | train_loss=0.6021 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 08 | train_loss=0.6024 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 09 | train_loss=0.6013 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 10 | train_loss=0.6006 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 11 | train_loss=0.5996 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 12 | train_loss=0.6012 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 13 | train_loss=0.6000 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 14 | train_loss=0.5995 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Epoch 15 | train_loss=0.5998 | train_acc=0.7068 | val_acc=0.5952 | val_F1_D=0.0000 | val_F1_C=0.7463
+Early stopping at epoch 16 (best val_F1_D=0.0000)
+Restored best model: val_F1_D=0.0000, val_acc=0.5952
+>>> l2=0.001 lr=0.0001  DEV segment: F1_D=0.000 F1_C=0.746 Acc=0.595 macro=0.373 | participant: F1_D=0.000 F1_C=0.793 Acc=0.657
+
+======================================================================================
+      l2       lr  epochs  seg F1_D  seg F1_C  seg Acc   macro
+       0   0.0003      15     0.000     0.746    0.595   0.373
+       0   0.0001      15     0.000     0.746    0.595   0.373
+   0.001   0.0003      15     0.000     0.746    0.595   0.373
+   0.001   0.0001      15     0.000     0.746    0.595   0.373
+saved: /home/lokesh/DAIC-WOZ-Depression/outputs/metrics/tune_cnn_speech.json

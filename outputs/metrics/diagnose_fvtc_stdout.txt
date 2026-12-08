@@ -1,0 +1,29 @@
+representation=speech; train+dev segments=8592; participants=141
+
+--- A. FVTC as saved (uncentered, zero-filled)   (8592 segments, 909 elements)
+value range: min=0.0000 mean=0.4617 max=1.0000
+across-segment std per element: median=0.15808  5th pct=0.09292  95th pct=0.17812
+elements with across-segment std < 3e-3: 0.0%
+variance share that is BETWEEN participants: mean=0.25 (1.0 = element identifies the speaker)
+depression effect on participant means (43 depressed vs 98 control): elements with |t|>2: 0.0%  (chance level ~5%),  max|t|=1.65
+
+... computing variant B from the cached formants ...
+
+--- B. FVTC centered (diagnostic alternative)   (8592 segments, 909 elements)
+value range: min=-0.9901 mean=0.0151 max=1.0000
+across-segment std per element: median=0.07878  5th pct=0.06418  95th pct=0.13846
+elements with across-segment std < 3e-3: 0.0%
+variance share that is BETWEEN participants: mean=0.04 (1.0 = element identifies the speaker)
+depression effect on participant means (43 depressed vs 98 control): elements with |t|>2: 7.2%  (chance level ~5%),  max|t|=4.12
+
+--- C. speaker embedding (for comparison)   (8592 segments, 256 elements)
+value range: min=0.0000 mean=0.0352 max=0.4165
+across-segment std per element: median=0.03807  5th pct=0.00000  95th pct=0.06103
+elements with across-segment std < 3e-3: 12.1%
+variance share that is BETWEEN participants: mean=0.49 (1.0 = element identifies the speaker)
+depression effect on participant means (43 depressed vs 98 control): elements with |t|>2: 8.6%  (chance level ~5%),  max|t|=4.16
+
+stream (i,j) delay profile, variant A, mean +- across-segment std
+  F1xF1: d0:0.995+-0.071 d5:0.620+-0.117 d25:0.443+-0.133 d50:0.370+-0.150 d100:0.310+-0.152
+  F1xF2: d0:0.903+-0.071 d5:0.643+-0.101 d25:0.486+-0.136 d50:0.405+-0.158 d100:0.339+-0.162
+  F2xF2: d0:0.995+-0.071 d5:0.746+-0.093 d25:0.527+-0.142 d50:0.439+-0.166 d100:0.365+-0.171

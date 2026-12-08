@@ -1,0 +1,49 @@
+% =====================================================================================
+%  sample_4 - "Speaker Identification (Study A)": put it right AFTER "Model Architecture (Study A)"
+%  (same preamble / macros as sample_2)
+% =====================================================================================
+\begin{frame}{Speaker Identification (\studyA)}{The privacy test: can a model tell who is speaking?}
+  \vspace{0.2em}
+  \begin{columns}[T]
+  % ---------------- Logistic regression
+  \begin{column}{0.30\textwidth}
+  \begin{block}{\centering 1. Logistic regression}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[gbox=3.1cm] (i) {Input: speaker embedding\\ (GE2E, 256 numbers)};
+      \node[box=3.1cm, below=of i] (s) {One score per speaker\\ (softmax)};
+      \node[dbox=3.1cm, below=of s] (o) {Who is speaking?};
+      \draw[arr] (i) -- (s); \draw[arr] (s) -- (o);
+    \end{tikzpicture}
+  \end{block}
+  \end{column}
+  % ---------------- Speaker DNN
+  \begin{column}{0.30\textwidth}
+  \begin{block}{\centering 2. Speaker DNN}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[gbox=3.1cm] (i) {Input: speaker embedding\\ (256 numbers)};
+      \node[box=3.1cm, below=of i] (h1) {Dense 128 (ReLU)};
+      \node[box=3.1cm, below=of h1] (h2) {Dense 64 (ReLU)};
+      \node[box=3.1cm, below=of h2] (h3) {Dense 128 (ReLU)};
+      \node[dbox=3.1cm, below=of h3] (o) {One output per speaker (188)};
+      \draw[arr] (i) -- (h1); \draw[arr] (h1) -- (h2); \draw[arr] (h2) -- (h3); \draw[arr] (h3) -- (o);
+    \end{tikzpicture}
+  \end{block}
+  \end{column}
+  % ---------------- How the test works
+  \begin{column}{0.36\textwidth}
+  \begin{block}{\centering 3. How the test works}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{0.15em}
+      \item \textbf{188 speakers}: 25 pieces each to train, 15 to test
+      \item \textbf{Matched:} the attacker trains on the same kind of audio (sine-wave)
+      \item \textbf{Unmatched:} the attacker trains on normal speech only
+      \item \textbf{Score: EER} --- 0\,\% = always identified, 50\,\% = guessing; \hg{higher = more private}
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \centering
+  \goalbox[0.88\textwidth]{\textbf{Same speaker models as the paper}, so our EER compares directly with its Table 1. Speaker DNN: Adam (learning rate 0.001), batch 16, 200 epochs.}
+\end{frame}

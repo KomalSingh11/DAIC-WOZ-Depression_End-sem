@@ -1,0 +1,587 @@
+% =====================================================================================
+%  BTP Final Presentation -- LaTeX Beamer (pdfLaTeX, Overleaf).  Style follows the sample deck.
+%  Study A (Komal Singh): filled in.   Study B (Isha Singh): slides marked "STUDY B -- TO BE FILLED".
+%  Study A numbers were generated from the project's verified result files.
+% =====================================================================================
+\documentclass[10pt,xcolor=table]{beamer}
+\usetheme{Madrid}
+\useoutertheme{miniframes}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\setbeamertemplate{navigation symbols}{}
+
+% ---------- flowchart styles (blue rounded boxes, as in the sample) ----------
+\tikzset{
+  box/.style   ={rectangle, rounded corners=3pt, draw=blue!55!black, fill=blue!8, text width=#1, align=center,
+                 font=\scriptsize, inner sep=3pt, minimum height=0.55cm},
+  box/.default=2.6cm,
+  dbox/.style  ={box=#1, fill=blue!55!black, text=white, font=\scriptsize\bfseries},
+  dbox/.default=2.6cm,
+  rbox/.style  ={box=#1, fill=red!10, draw=red!60!black},
+  rbox/.default=2.6cm,
+  gbox/.style  ={box=#1, fill=green!12, draw=green!45!black},
+  gbox/.default=2.6cm,
+  arr/.style   ={-{Stealth[length=2mm]}, thick, blue!55!black},
+}
+\newcommand{\studyA}{\textcolor{blue!60!black}{\textbf{Study A}}}
+\newcommand{\studyB}{\textcolor{red!70!black}{\textbf{Study B}}}
+\newcommand{\placeholderB}[1]{%
+  \begin{center}\fcolorbox{red!60!black}{white}{\begin{minipage}{0.85\textwidth}\centering\vspace{1em}
+  {\large\textcolor{red!70!black}{\textbf{STUDY B -- TO BE FILLED (Isha Singh)}}}\\[0.6em]
+  \small #1\vspace{1em}\end{minipage}}\end{center}}
+\newcommand{\effort}[1]{\begin{alertblock}{Our effort}\small #1\end{alertblock}}
+
+\title[Speech, Identity and Depression]{Speech, Identity, and Depression: Exploring the Overlap Through Acoustic Representations}
+\author[Komal Singh \& Isha Singh]{Komal Singh (2023UMA0217) -- Study A\\ Isha Singh (2023UMA0214) -- Study B}
+\institute[IIT Jammu]{Department of Mathematics \& Computing, Indian Institute of Technology Jammu\\[0.3em]
+  \textbf{Supervised by:} Dr.\ Mrinmoy Bhattacharjee}
+\date[BTP Final]{November 2026}
+
+\begin{document}
+
+% ===================================================================== 1. Title
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =====================================================================
+\section{Introduction}
+% ===================================================================== 2. Introduction
+\begin{frame}{Speech Carries More Than Words}
+  \begin{columns}[c]
+  \begin{column}{0.5\textwidth}
+  \begin{itemize}
+    \item Depression changes how people speak: slower, flatter, less energy.
+    \item A recorded interview could help to \textbf{screen} for depression.
+    \item But the same recording reveals \textbf{who} is speaking and \textbf{what} is said.
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[dbox=2.6cm] (s) {Interview speech};
+    \node[box=2.6cm, below=of s] (who) {\textbf{Who} -- speaker identity};
+    \node[box=2.6cm, below=0.2cm of who] (what) {\textbf{What} -- the words};
+    \node[gbox=2.6cm, below=0.2cm of what] (how) {\textbf{How} -- depression cues};
+    \draw[arr] (s) -- (who);
+    \node[rbox=2.6cm, below=0.45cm of how] (q) {Can we keep \emph{how}\\ and hide \emph{who}?};
+    \draw[arr] (how) -- (q);
+  \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 3. Motivation
+\begin{frame}{Motivation}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm and 0.45cm]
+    \node[box=2.4cm] (a) {Depression is common and often undiagnosed};
+    \node[box=2.4cm, right=of a] (b) {Speech is cheap and remote to record};
+    \node[rbox=2.4cm, right=of b] (c) {Recordings are private: the voice identifies the person};
+    \node[rbox=2.4cm, below=of c] (d) {Models may learn \emph{who} instead of \emph{depression}};
+    \node[dbox=5.2cm, below=0.9cm of a.south east, anchor=north] (g) {Goal: depression detection that works on\\ new speakers and protects identity};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (g);
+  \end{tikzpicture}
+  \vspace{0.6em}
+\begin{block}{Two complementary studies}
+    \studyA: \emph{suppress} speaker identity (sine-wave speech, DAIC-WOZ).\\
+    \studyB: \emph{use} speaker embeddings for depression (E-DAIC).
+  \end{block}
+\end{frame}
+
+% =====================================================================
+\section{Base Paper \& Data}
+% ===================================================================== 4. Base paper -- Study A
+\begin{frame}{Base Paper (\studyA): Sine-Wave Speech}
+  {\small Dumpala et al., \emph{Sine-wave speech and privacy-preserving depression detection}, SMM 2021}\\[0.4em]
+  \centering
+  \begin{tikzpicture}[node distance=0.4cm and 0.35cm]
+    \node[dbox=1.4cm] (in) {Speech segment (5 s)};
+    \node[box=2.0cm, right=of in] (sw) {Sine-wave speech\\ 1--3 tones follow F1, F2, F3};
+    \node[box=1.8cm, above right=0.15cm and 0.35cm of sw] (dv) {Speaker embedding (GE2E, 256)};
+    \node[box=1.8cm, below right=0.15cm and 0.35cm of sw] (fv) {FVTC-Formants\\ (9 $\times$ 101)};
+    \node[box=1.3cm, right=of dv] (dnn) {DNN};
+    \node[box=1.3cm, right=of fv] (cnn) {Dilated CNN};
+    \node[dbox=1.5cm, right=4.4cm of sw] (out) {Combined $\rightarrow$ depressed / not};
+    \draw[arr] (in) -- (sw); \draw[arr] (sw) |- (dv); \draw[arr] (sw) |- (fv);
+    \draw[arr] (dv) -- (dnn); \draw[arr] (fv) -- (cnn); \draw[arr] (dnn) -| (out); \draw[arr] (cnn) -| (out);
+  \end{tikzpicture}
+  \vspace{0.5em}
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+  \begin{block}{Privacy tests}\small Speaker identification (EER) and Kaldi speech recognition (WER).\end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+  \begin{block}{Claim}\small Sine-F1F2F3 keeps depression cues (F1(D) 0.39 vs 0.42) while hiding speaker and words.\end{block}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 5. Base paper -- Study B
+\begin{frame}{Base Paper (\studyB)}
+  \placeholderB{Base paper of Study B: idea, pipeline flowchart (speaker embeddings + acoustic features + temporal model) and claims.}
+\end{frame}
+
+% ===================================================================== 6. Dataset -- Study A
+\begin{frame}{Dataset (\studyA): DAIC-WOZ}
+  \begin{columns}[c]
+  \begin{column}{0.42\textwidth}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Interviews & 189 (virtual interviewer)\\
+    Label & PHQ-8 $\geq$ 10 = depressed\\
+    Split & 107 / 35 / 47 speakers\\
+    Unit & 5-s segments\\
+    Inputs & speech + 5 sine-wave versions\\
+    \bottomrule
+  \end{tabular}\\[0.6em]
+  \effort{The paper's segmentation rule is not described, so we \textbf{built and compared six rules}; rule E is closest.}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/segmentation_rules.pdf}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 7. Dataset -- Study B
+\begin{frame}{Dataset (\studyB): E-DAIC}
+  \placeholderB{E-DAIC: participants, split, segmentation and feature files.}
+\end{frame}
+
+% =====================================================================
+\section{Literature}
+% ===================================================================== 8-10. Literature -- Study A
+% \begin{frame}{Literature (\studyA): Depression from Speech}
+%   \small
+%   \begin{tabular}{@{}p{8.3cm}r@{}}
+%     \toprule
+%     \textbf{Observation} & \textbf{Ref.}\\
+%     \midrule
+%     Depression changes prosody, voice quality and formants & [5]\\
+%     Reduced coordination of formant contours over time (VTC) marks depression & [6]\\
+%     FVTC keeps all delays and uses a dilated CNN & [2]\\
+%     Deep models (CNN + LSTM) on DAIC-WOZ spectrograms & [7]\\
+%     \bottomrule
+%   \end{tabular}
+%   \vspace{1em}
+%   \begin{block}{Take-away}
+%     Many DAIC-WOZ results are chosen and reported on a small dev set (35 speakers), so they look better than they are.
+%   \end{block}
+% \end{frame}
+
+% \begin{frame}{Literature (\studyA): Privacy in Speech}
+%   \small
+%   \begin{tabular}{@{}p{8.3cm}r@{}}
+%     \toprule
+%     \textbf{Observation} & \textbf{Ref.}\\
+%     \midrule
+%     Voice anonymisation must be tested against attackers who know the method & [8]\\
+%     Sine-wave speech sounds like whistles, yet listeners can still recognise talkers & [9]\\
+%     Sine-wave speech used as input for depression detection & [1]\\
+%     Speaker disentanglement to hide identity while detecting depression & [10]\\
+%     \bottomrule
+%   \end{tabular}
+%   \vspace{1em}
+%   \begin{block}{Take-away}
+%     Privacy of sine-wave speech was tested only against attackers trained on \emph{normal} speech.
+%   \end{block}
+% \end{frame}
+
+% \begin{frame}{Literature (\studyA): Self-Supervised Speech Models}
+%   \centering
+%   \begin{tikzpicture}[node distance=0.35cm and 0.35cm]
+%     \node[dbox=2.4cm] (u) {Large unlabelled audio};
+%     \node[box=2.4cm, right=of u] (m) {Hide parts and predict them (self-supervised)};
+%     \node[box=2.4cm, right=of m] (e) {Layer outputs = embeddings};
+%     \node[gbox=2.4cm, right=of e] (t) {Reused for new tasks};
+%     \draw[arr] (u) -- (m); \draw[arr] (m) -- (e); \draw[arr] (e) -- (t);
+%   \end{tikzpicture}\\[0.8em]
+%   \small
+%   \begin{tabular}{@{}lll@{}}
+%     \toprule
+%     Model & Learning & Ref.\\
+%     \midrule
+%     wav2vec 2.0 & self-supervised (contrastive) & [11]\\
+%     WavLM & self-supervised (masked prediction + denoising) & [12]\\
+%     Whisper & supervised speech recognition & [13]\\
+%     \bottomrule
+%   \end{tabular}
+%   \vspace{0.6em}
+%   \begin{block}{Research gap (Study A)}
+%     Base paper: no training details, no test of speaker memorisation, no modern SSL models, weak privacy test.
+%   \end{block}
+% \end{frame}
+
+\begin{frame}{Literature (\studyA): How the Field Developed}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    \draw[-{Stealth[length=3mm]}, very thick, blue!55!black] (-0.3,0) -- (11.2,0);
+    \fill[blue!55!black] (0.6,0) circle (3pt); \node[font=\scriptsize\bfseries] at (0.6,-0.3) {1981};
+    \node[box=2.1cm, anchor=south] (e1) at (0.6,0.45) {Sine-wave speech: whistles that still carry speech [9]};
+    \draw[blue!55!black] (0.6,0) -- (e1.south);
+    \fill[blue!55!black] (2.5,0) circle (3pt); \node[font=\scriptsize\bfseries] at (2.5,0.3) {2013};
+    \node[box=2.1cm, anchor=north] (e2) at (2.5,-0.45) {Depression makes mouth movements less coordinated [6]};
+    \draw[blue!55!black] (2.5,0) -- (e2.north);
+    \fill[blue!55!black] (4.4,0) circle (3pt); \node[font=\scriptsize\bfseries] at (4.4,-0.3) {2016};
+    \node[box=2.1cm, anchor=south] (e3) at (4.4,0.45) {Deep learning on DAIC-WOZ interviews [7]};
+    \draw[blue!55!black] (4.4,0) -- (e3.south);
+    \fill[blue!55!black] (6.3,0) circle (3pt); \node[font=\scriptsize\bfseries] at (6.3,0.3) {2020};
+    \node[box=2.1cm, anchor=north] (e4) at (6.3,-0.45) {FVTC + dilated CNN for depression [2]};
+    \draw[blue!55!black] (6.3,0) -- (e4.north);
+    \fill[red!70!black] (8.2,0) circle (3.5pt); \node[font=\scriptsize\bfseries, red!70!black] at (8.2,-0.3) {2021};
+    \node[dbox=2.1cm, anchor=south] (e5) at (8.2,0.45) {\textbf{Our base paper:} sine-wave speech for depression [1]};
+    \draw[red!70!black, thick] (8.2,0) -- (e5.south);
+    \fill[blue!55!black] (10.1,0) circle (3pt); \node[font=\scriptsize\bfseries] at (10.1,0.3) {2022--23};
+    \node[gbox=2.1cm, anchor=north] (e6) at (10.1,-0.45) {Big pretrained speech models: WavLM, Whisper [12], [13]};
+    \draw[blue!55!black] (10.1,0) -- (e6.north);
+  \end{tikzpicture}}
+  \vspace{0.5em}
+  \begin{block}{Take-away}
+    Researchers moved from hand-made speech measurements to deep learning and big pretrained models --
+    and our base paper added \textbf{privacy} to the story.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Literature (\studyA): Three Ideas We Build On}
+  \begin{columns}[T]
+  \begin{column}{0.32\textwidth}
+  \begin{block}{1. Depression leaves marks in speech}
+    \small
+    \begin{itemize}
+      \item flatter, slower voice [5]
+      \item less coordinated mouth movements [6]
+      \item measured with FVTC + CNN [2]
+    \end{itemize}
+  \end{block}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+  \begin{alertblock}{2. Speech reveals identity}
+    \small
+    \begin{itemize}
+      \item the voice tells \emph{who} you are
+      \item hiding it must survive a smart attacker [8]
+      \item sine-wave speech hides it -- partly [9], [1]
+    \end{itemize}
+  \end{alertblock}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+  \begin{exampleblock}{3. Big models give strong features}
+    \small
+    \begin{itemize}
+      \item learn from huge unlabelled audio
+      \item wav2vec 2.0, WavLM, Whisper [11]--[13]
+      \item reusable for new tasks like depression
+    \end{itemize}
+  \end{exampleblock}
+  \end{column}
+  \end{columns}
+  \vspace{1em}
+  \centering
+  \begin{tikzpicture}
+    \node[dbox=8.5cm] {Our question: can we detect depression from speech \emph{without} relying on who is speaking?};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Literature (\studyA): What Was Missing, and What We Did}
+  \centering
+  \begin{tikzpicture}[node distance=0.28cm and 1.0cm]
+    \node[font=\small\bfseries, red!70!black] (hg) {Gap in the literature};
+    \node[font=\small\bfseries, green!45!black, right=3.2cm of hg] (ha) {Our answer};
+    \node[rbox=4cm, below=0.3cm of hg] (g1) {Base paper gives no training details};
+    \node[gbox=4cm, right=of g1] (a1) {Full reimplementation, every choice documented};
+    \node[rbox=4cm, below=of g1] (g2) {Results chosen on small test sets};
+    \node[gbox=4cm, right=of g2] (a2) {New speakers in test, used only once};
+    \node[rbox=4cm, below=of g2] (g3) {Never checked if models just learn the \emph{speaker}};
+    \node[gbox=4cm, right=of g3] (a3) {Investigation: speaker memorisation tested};
+    \node[rbox=4cm, below=of g3] (g4) {No modern pretrained models};
+    \node[gbox=4cm, right=of g4] (a4) {wav2vec 2.0, WavLM, Whisper compared};
+    \node[rbox=4cm, below=of g4] (g5) {Weak privacy test (normal-speech attacker)};
+    \node[gbox=4cm, right=of g5] (a5) {Stronger attacker + modern speech recogniser};
+    \foreach \i in {1,...,5} \draw[arr] (g\i) -- (a\i);
+  \end{tikzpicture}
+\end{frame}
+
+% ===================================================================== 11-13. Literature -- Study B
+\begin{frame}{Literature (\studyB) -- 1/3}
+  \placeholderB{Speaker embeddings for paralinguistics (GE2E, x-vectors, ECAPA-TDNN).}
+\end{frame}
+\begin{frame}{Literature (\studyB) -- 2/3}
+  \placeholderB{Acoustic descriptors (OpenSMILE, COVAREP) and temporal models.}
+\end{frame}
+\begin{frame}{Literature (\studyB) -- 3/3}
+  \placeholderB{Related work on E-DAIC and Study B research gap.}
+\end{frame}
+
+% =====================================================================
+\section{Results (A)}
+% ===================================================================== 14. Our effort
+\begin{frame}{Our Effort: How the Results Were Obtained (\studyA)}
+  \centering
+  \begin{tikzpicture}[node distance=0.15cm]
+    \node[font=\small\bfseries, blue!55!black] (h1) at (0,0) {Rebuilding the paper};
+    \node[box=4.1cm, below=of h1] (a1) {Read paper, list missing details};
+    \node[box=4.1cm, below=of a1] (a2) {6 segmentation rules $\rightarrow$ rule E (13\,364 segments)};
+    \node[box=4.1cm, below=of a2] (a3) {Sine-wave synthesis with pYIN \textbf{and} Harvest};
+    \node[box=4.1cm, below=of a3] (a4) {Speaker embeddings + FVTC features};
+    \node[box=4.1cm, below=of a4] (a5) {DNN, dilated CNN, combined network};
+    \foreach \x/\y in {a1/a2,a2/a3,a3/a4,a4/a5} \draw[arr] (\x) -- (\y);
+    \node[font=\small\bfseries, blue!55!black] (h2) at (5.6,0) {Making results trustworthy};
+    \node[box=4.1cm, below=of h2] (b1) {Speaker-independent split; test used once};
+    \node[box=4.1cm, below=of b1] (b2) {5 seeds + full training logs};
+    \node[box=4.1cm, below=of b2] (b3) {UAR added (chance = 0.50)};
+    \node[box=4.1cm, below=of b3] (b4) {Bugs found and fixed (EER, 25 ms offset, FVTC)};
+    \node[box=4.1cm, below=of b4] (b5) {$\approx$2\,000 runs re-checked by scripts};
+    \foreach \x/\y in {b1/b2,b2/b3,b3/b4,b4/b5} \draw[arr] (\x) -- (\y);
+    \node[dbox=9.4cm, below=0.45cm of a5.south east, anchor=north west, xshift=-4.1cm] (r)
+      {Result: privacy results reproduced; depression results at chance -- and explained};
+    \draw[arr] (a5) -- (a5 |- r.north); \draw[arr] (b5) -- (b5 |- r.north);
+  \end{tikzpicture}
+\end{frame}
+
+% ===================================================================== 15. Results A-1 speaker
+\begin{frame}{Results (\studyA): Sine-Wave Speech Hides the Speaker}
+  \begin{columns}[c]
+  \begin{column}{0.6\textwidth}
+  \includegraphics[width=\textwidth]{figures/speaker_eer.pdf}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+  \begin{block}{Reproduced}\small
+    Fewer formants $\rightarrow$ harder to identify. Attacker trained on normal speech: EER 32--50\,\% ($\approx$ chance).
+  \end{block}
+  \effort{Second pipeline with Harvest + tuned classifiers: sine-F1F2F3 7.65\,\% vs paper 8.05\,\%.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 16. Results A-2 depression
+\begin{frame}{Results (\studyA): Depression Detection}
+  \begin{columns}[c]
+  \begin{column}{0.58\textwidth}
+  \small
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Model & Input & \multicolumn{1}{c}{Paper} & \multicolumn{2}{c}{Ours}\\
+    \cmidrule(lr){3-3}\cmidrule(lr){4-5}
+     & & F1(D) & F1(D) & UAR\\
+    \midrule
+    Spk-Emb DNN & Speech & 0.32 & 0.18 & \textbf{0.43}\\
+    FVTC CNN & Speech & 0.41 & 0.27 & \textbf{0.48}\\
+    Combined & Speech & 0.42 & 0.20 & \textbf{0.42}\\
+    Spk-Emb DNN & F1F2F3 & 0.26 & 0.30 & \textbf{0.54}\\
+    FVTC CNN & F1F2F3 & 0.38 & 0.29 & \textbf{0.49}\\
+    Combined & F1F2F3 & 0.39 & 0.28 & \textbf{0.52}\\
+    \bottomrule
+  \end{tabular}\\[0.3em]
+  {\scriptsize UAR = average recall of both classes; 0.50 = guessing.}
+  \end{column}
+  \begin{column}{0.4\textwidth}
+  \begin{block}{Not reproduced}\small
+    All 18 models: UAR 0.42--0.56 $\approx$ chance. Speech is even the worst input.
+  \end{block}
+  \effort{We added UAR because ``everyone depressed'' already gives F1(D) 0.41.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 17. Results A-3 privacy / ASR
+\begin{frame}{Results (\studyA): Speech Recognition and Stronger Attackers}
+  \begin{columns}[c]
+  \begin{column}{0.5\textwidth}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    WER (\%) & Paper & Ours & Whisper\\
+    & (Kaldi) & (Kaldi) & (new)\\
+    \midrule
+    Speech & 20.9 & 21.1 & 11.9\\
+    sine-F1 & 99.1 & 99.9 & 98.9\\
+    sine-F1F2 & 98.4 & 98.8 & 103.0\\
+    sine-F1F2F3 & 97.7 & 98.3 & 88.5\\
+    \bottomrule
+  \end{tabular}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[node distance=0.3cm]
+    \node[box=3.6cm] (k) {Kaldi (old ASR): $\approx$100\,\% errors on sine-wave};
+    \node[rbox=3.6cm, below=of k] (wh) {Whisper (new ASR): 88\,\% -- some words recovered};
+    \node[rbox=3.6cm, below=of wh] (at) {Attacker trained on sine-wave speech: EER mostly 4.5--11\,\%};
+    \node[dbox=3.6cm, below=of at] (c) {Privacy only against attackers who do not adapt};
+    \draw[arr] (k) -- (wh); \draw[arr] (wh) -- (at); \draw[arr] (at) -- (c);
+  \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 18. Results A-4 SSL
+\begin{frame}{Results (\studyA): Three Self-Supervised Models}
+  \begin{columns}[c]
+  \begin{column}{0.55\textwidth}
+  \includegraphics[width=\textwidth]{figures/ssl_uar.pdf}\\
+  {\scriptsize red line = chance (0.50)}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+  \centering
+  \begin{tikzpicture}[node distance=0.25cm]
+    \node[box=3.3cm] (a) {Frozen model, each 5-s segment};
+    \node[box=3.3cm, below=of a] (b) {Best layer chosen on dev};
+    \node[box=3.3cm, below=of b] (c) {LR / SVM / RF / MLP};
+    \node[gbox=3.3cm, below=of c] (d) {\textbf{WavLM best:} UAR 0.55 (segment), 0.57 (person)};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+  \end{tikzpicture}\\[0.3em]
+  {\scriptsize Paper's GE2E input: 0.44. Fine-tuning: 0.44; on sine-wave speech all $\approx$0.50.}
+  \end{column}
+  \end{columns}
+\end{frame}
+% ===================================================================== 19. Investigation
+\begin{frame}{Investigation (\studyA): Why Is Depression Detection at Chance?}
+  \centering
+  \begin{tikzpicture}[node distance=0.3cm and 0.32cm]
+    \node[dbox=2.1cm] (q) {Question: why chance level?};
+    \node[box=2.1cm, right=of q] (s1) {\textbf{Stage 1}\\ paper's pitch tool (Harvest)};
+    \node[box=2.1cm, right=of s1] (s2) {\textbf{Stage 2 / 2b}\\ tune lr + class weights};
+    \node[box=2.1cm, right=of s2] (s3) {\textbf{Stage 3}\\ remove speaker information};
+    \node[rbox=2.1cm, below=of s1] (r1) {no change};
+    \node[rbox=2.1cm, below=of s2] (r2) {UAR 0.45--0.51 / 0.45--0.52; 50/180 runs say ``everyone depressed''};
+    \node[rbox=2.1cm, below=of s3] (r3) {UAR 0.49 / 0.50 / 0.50};
+    \draw[arr] (q) -- (s1); \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3);
+    \draw[arr] (s1) -- (r1); \draw[arr] (s2) -- (r2); \draw[arr] (s3) -- (r3);
+  \end{tikzpicture}\\[0.8em]
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+  \begin{block}{Speaker memorisation}\small
+    About 64 same-label segments per training speaker: models learn the 107 voices (train accuracy 100\,\%).
+  \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+  \begin{block}{Take-away}\small
+    Speaker probe 0.23 $\rightarrow$ 0.05 (identity removed), yet UAR stays $\approx$0.50: no hidden depression signal.
+  \end{block}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 20. Differences and why
+\begin{frame}{Differences from the Paper and Why (\studyA)}
+  \small
+  \begin{tabular}{@{}p{3.1cm}p{6.6cm}@{}}
+    \toprule
+    \textbf{Difference} & \textbf{Why}\\
+    \midrule
+    Speaker encoder & authors' GE2E model not public $\rightarrow$ used Resemblyzer\\
+    Training settings & optimiser, lr, epochs, model choice not reported\\
+    Segment count & rule not described: 13\,364 vs 13\,386\\
+    Pitch tool & pYIN first; Harvest added later (no change)\\
+    Depression results & models learn speakers, not depression\\
+    F1(D) only in paper & can be high for a useless model $\rightarrow$ we added UAR\\
+    Paper's Table 2 & F1(C) 0.82 with accuracy 0.58 does not add up\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =====================================================================
+\section{Study B}
+% ===================================================================== 21. Results -- Study B
+\begin{frame}{Results (\studyB)}
+  \placeholderB{Study B results (tables / charts), investigation and differences.}
+\end{frame}
+
+% =====================================================================
+\section{References}
+% ===================================================================== 22-23. References (two slides, numbering continues)
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamercolor{bibliography item}{fg=blue!55!black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}
+
+\begin{frame}{References}
+  \scriptsize
+  \begin{thebibliography}{99}
+    \setlength{\itemsep}{0.45em}
+    \bibitem{dumpala} S.\,H. Dumpala, R. Uher, S. Matwin, M. Kiefte, and S. Oore,
+      ``Sine-wave speech and privacy-preserving depression detection,''
+      in \emph{Proc.\ Workshop on Speech, Music and Mind (SMM)}, 2021, pp.~11--15.
+    \bibitem{huang} Z. Huang, J. Epps, and D. Joachim,
+      ``Exploiting vocal tract coordination using dilated CNNs for depression detection in naturalistic environments,''
+      in \emph{Proc.\ IEEE ICASSP}, 2020, pp.~6549--6553.
+    \bibitem{gratch} J. Gratch \emph{et al.},
+      ``The distress analysis interview corpus of human and computer interviews,''
+      in \emph{Proc.\ LREC}, 2014, pp.~3123--3128.
+    \bibitem{wan} L. Wan, Q. Wang, A. Papir, and I.\,L. Moreno,
+      ``Generalized end-to-end loss for speaker verification,''
+      in \emph{Proc.\ IEEE ICASSP}, 2018, pp.~4879--4883.
+    \bibitem{cummins} N. Cummins, S. Scherer, J. Krajewski, S. Schnieder, J. Epps, and T.\,F. Quatieri,
+      ``A review of depression and suicide risk assessment using speech analysis,''
+      \emph{Speech Communication}, vol.~71, pp.~10--49, 2015.
+    \bibitem{williamson} J.\,R. Williamson \emph{et al.},
+      ``Vocal biomarkers of depression based on motor incoordination,''
+      in \emph{Proc.\ 3rd ACM Int.\ Workshop on Audio/Visual Emotion Challenge (AVEC)}, 2013.
+    \bibitem{ma} X. Ma, H. Yang, Q. Chen, D. Huang, and Y. Wang,
+      ``DepAudioNet: An efficient deep model for audio based depression classification,''
+      in \emph{Proc.\ 6th Int.\ Workshop on Audio/Visual Emotion Challenge (AVEC)}, 2016.
+  \end{thebibliography}
+\end{frame}
+
+\begin{frame}{References (continued)}
+  \scriptsize
+  \begin{thebibliography}{99}
+    \setcounter{enumiv}{7}% continue numbering at [8]
+    \setlength{\itemsep}{0.45em}
+    \bibitem{tomashenko} N. Tomashenko \emph{et al.},
+      ``Introducing the VoicePrivacy initiative,''
+      in \emph{Proc.\ Interspeech}, 2020.
+    \bibitem{remez} R.\,E. Remez, P.\,E. Rubin, D.\,B. Pisoni, and T.\,D. Carrell,
+      ``Speech perception without traditional speech cues,''
+      \emph{Science}, vol.~212, no.~4497, pp.~947--949, 1981.
+    \bibitem{ravi} V. Ravi, J. Wang, J. Flint, and A. Alwan,
+      ``A step towards preserving speakers' identity while detecting depression via speaker disentanglement,''
+      in \emph{Proc.\ Interspeech}, 2022.
+    \bibitem{wav2vec} A. Baevski, H. Zhou, A. Mohamed, and M. Auli,
+      ``wav2vec 2.0: A framework for self-supervised learning of speech representations,''
+      in \emph{Proc.\ NeurIPS}, 2020.
+    \bibitem{wavlm} S. Chen \emph{et al.},
+      ``WavLM: Large-scale self-supervised pre-training for full stack speech processing,''
+      \emph{IEEE J.\ Sel.\ Topics Signal Process.}, vol.~16, no.~6, pp.~1505--1518, 2022.
+    \bibitem{whisper} A. Radford, J.\,W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever,
+      ``Robust speech recognition via large-scale weak supervision,''
+      in \emph{Proc.\ ICML}, 2023.
+  \end{thebibliography}
+  \vspace{0.5em}
+  \textcolor{red!70!black}{Study B references: to be added.}
+\end{frame}
+
+% =====================================================================
+\section{Future work}
+% ===================================================================== 23. Future work (last)
+\begin{frame}{Future Work}
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+  \centering
+  {\small\bfseries \studyA}\\[0.3em]
+  \begin{tikzpicture}[node distance=0.22cm]
+    \node[box=4cm] (f1) {One pooled sample per person (no speaker shortcut)};
+    \node[box=4cm, below=of f1] (f2) {Cross-validation over all 189 speakers};
+    \node[box=4cm, below=of f2] (f3) {Larger E-DAIC corpus (link to Study B)};
+    \node[box=4cm, below=of f3] (f4) {Attackers trained on sine-wave speech};
+    \draw[arr] (f1) -- (f2); \draw[arr] (f2) -- (f3); \draw[arr] (f3) -- (f4);
+  \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+  \centering
+  {\small\bfseries \studyB}\\[0.3em]
+  \fcolorbox{red!60!black}{white}{\begin{minipage}{0.9\textwidth}\centering\vspace{4em}
+  \textcolor{red!70!black}{To be filled by Isha Singh}\vspace{4em}\end{minipage}}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

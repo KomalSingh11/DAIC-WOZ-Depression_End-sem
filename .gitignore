@@ -1,0 +1,43 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# dataset cache (audio, transcripts, per-segment features - regenerable, large)
+data_cache/
+
+# large/bulky outputs
+outputs/audio_preview/
+outputs/models/
+
+# OS/editor junk
+.DS_Store
+.vscode/
+*.swp
+
+# temporary/backup files
+*.backup
+*~
+
+# ---- GitHub clean-up (2026-12): never upload data, caches, raw results, models or papers
+# DAIC-WOZ audio / transcripts / derived features (dataset licence: not redistributable)
+data_cache*/
+# raw experiment outputs (contain per-participant predictions and ASR transcripts; tens of GB)
+results/
+results_rule*/
+results_rule*.tar.gz
+outputs_ruleE/
+outputs_ruleE_pilot/
+# downloaded models and environment
+models_external/
+.venv/
+# backups and archives
+backups/
+reports/archive/
+# copyrighted papers (cite them instead)
+2021_ISCA_SMM_*.pdf
+Exploiting_Vocal_Tract_Coordination_*.pdf
+dumpala.txt
+# tool / editor state
+.claude/
+.~lock.*#

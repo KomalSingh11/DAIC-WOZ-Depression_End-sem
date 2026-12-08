@@ -1,0 +1,55 @@
+% =====================================================================================
+%  sample_4 - "Model Architecture (Study A)": put it right AFTER "Our Pipeline (Study A)"
+%  (same preamble / macros as sample_2: box, gbox, rbox, dbox, arr, goalbox, \studyA, colours)
+% =====================================================================================
+\begin{frame}{Model Architecture (\studyA)}{The three depression models of the base paper}
+  \vspace{0.2em}
+  \begin{columns}[T]
+  % ---------------- DNN
+  \begin{column}{0.31\textwidth}
+  \begin{block}{\centering 1. DNN}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[gbox=3.2cm] (i) {Input: speaker embedding\\ (GE2E, 256 numbers)};
+      \node[box=3.2cm, below=of i] (h1) {Dense 128 (ReLU)};
+      \node[box=3.2cm, below=of h1] (h2) {Dense 128 (ReLU)};
+      \node[box=3.2cm, below=of h2] (h3) {Dense 128 (ReLU)};
+      \node[dbox=3.2cm, below=of h3] (o) {Depressed / not};
+      \draw[arr] (i) -- (h1); \draw[arr] (h1) -- (h2); \draw[arr] (h2) -- (h3); \draw[arr] (h3) -- (o);
+    \end{tikzpicture}
+  \end{block}
+  \end{column}
+  % ---------------- Dilated CNN
+  \begin{column}{0.33\textwidth}
+  \begin{block}{\centering 2. Dilated CNN}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[gbox=3.4cm] (i) {Input: FVTC table\\ (9 $\times$ 101)};
+      \node[box=3.4cm, below=of i] (c1) {4 dilated convs in parallel\\ (dilation 1, 3, 7, 15)};
+      \node[box=3.4cm, below=of c1] (c2) {2 more convs + pooling,\\ dropout 0.4};
+      \node[box=3.4cm, below=of c2] (f) {Dense 32 $\rightarrow$ 32};
+      \node[dbox=3.4cm, below=of f] (o) {Depressed / not};
+      \draw[arr] (i) -- (c1); \draw[arr] (c1) -- (c2); \draw[arr] (c2) -- (f); \draw[arr] (f) -- (o);
+    \end{tikzpicture}
+  \end{block}
+  \end{column}
+  % ---------------- Combined
+  \begin{column}{0.31\textwidth}
+  \begin{block}{\centering 3. Combined network}
+    \centering
+    \begin{tikzpicture}[node distance=0.15cm]
+      \node[gbox=1.4cm] (a) {DNN part\\ (128)};
+      \node[gbox=1.4cm, right=0.3cm of a] (b) {CNN part\\ (32)};
+      \path (a.south) -- (b.south) coordinate[midway] (m);   % midpoint without the calc library
+      \node[box=3.2cm, below=0.45cm of m] (j) {Join both (160)};
+      \node[dbox=3.2cm, below=of j] (o) {Depressed / not};
+      \draw[arr] (a) -- (j); \draw[arr] (b) -- (j); \draw[arr] (j) -- (o);
+    \end{tikzpicture}\\[0.4em]
+    {\scriptsize Voice fingerprint + mouth-movement pattern together; the paper's best model.}
+  \end{block}
+  \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \centering
+  \goalbox[0.88\textwidth]{\textbf{Same training for all:} Adam (learning rate 0.00003), batch 16, up to 200 epochs, early stopping, 5 runs averaged.}
+\end{frame}

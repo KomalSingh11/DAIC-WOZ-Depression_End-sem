@@ -1,0 +1,214 @@
+
+========================================================================
+C. participants / labels / splits (from the CSVs)
+========================================================================
+train participants=107 (paper 107)  depressed= 31  control= 76
+dev   participants= 35 (paper 35)  depressed= 12  control= 23
+test  participants= 47 (paper 47)  depressed= 14  control= 33
+total participants: 189 (paper 189)
+
+========================================================================
+A. segments.json (segmentation output)
+========================================================================
+total segments: 11908
+split     mine   paper    diff
+train     5993    7255   -1262
+dev       2599    2548     +51
+test      3316    3583    -267
+total    11908   13386   -1478
+
+segment duration (s): min=5.00  median=5.00  mean=5.97  max=45.08
+  segments longer than 10s:    555  (4.7%)
+  segments longer than 20s:     16  (0.1%)
+  segments longer than 30s:      3  (0.0%)
+  segments longer than 60s:      0  (0.0%)
+participants with >=1 segment in train: 106 (paper: 107)
+participants with >=1 segment in dev: 35 (paper: 35)
+participants with >=1 segment in test: 47 (paper: 47)
+participants with ZERO segments: [385]
+
+========================================================================
+B. features: speech
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11838/11908;  largest identical group = 71 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 59 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.534  min=0.000  segments with <5% voiced: 104  with 0%: 59
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for speech: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> speech: PASS
+
+========================================================================
+B. features: sine_F1
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11833/11908;  largest identical group = 76 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 90 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.477  min=0.000  segments with <5% voiced: 149  with 0%: 90
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for sine_F1: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> sine_F1: PASS
+
+========================================================================
+B. features: sine_F2
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11834/11908;  largest identical group = 75 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 62 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.507  min=0.000  segments with <5% voiced: 118  with 0%: 61
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for sine_F2: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> sine_F2: PASS
+
+========================================================================
+B. features: sine_F3
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11829/11908;  largest identical group = 80 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 60 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.537  min=0.000  segments with <5% voiced: 111  with 0%: 60
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for sine_F3: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> sine_F3: PASS
+
+========================================================================
+B. features: sine_F1F2
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11838/11908;  largest identical group = 71 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 118 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.448  min=0.000  segments with <5% voiced: 188  with 0%: 118
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for sine_F1F2: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> sine_F1F2: PASS
+
+========================================================================
+B. features: sine_F1F2F3
+========================================================================
+index items: 11908
+
+-- shapes  (embedding, fvtc, n_formants)  : count
+   ((256,), (9, 101), 3) : 11908
+
+-- NaN / Inf
+   none found in embedding / fvtc / formants
+
+-- embedding L2 norm (Resemblyzer d-vectors should be ~1.0): min=1.0000 mean=1.0000 max=1.0000
+-- unique embeddings: 11838/11908;  largest identical group = 71 files
+   [WARN] many identical embeddings -> Resemblyzer probably got silence/empty audio for those segments
+
+-- FVTC all zeros: 144 files | FVTC |value|>1.001: 0 files
+-- F1 non-zero (voiced) frame fraction: mean=0.439  min=0.000  segments with <5% voiced: 208  with 0%: 144
+
+-- label / split consistency
+   label mismatches: 0   split mismatches: 0   id mismatches: 0
+   segments in segments.json without a feature file for sine_F1F2F3: 0
+
+-- class balance (segment level)
+   train control= 4236 depressed= 1757  -> control fraction=0.707
+   dev   control= 1547 depressed= 1052  -> control fraction=0.595
+   test  control= 2402 depressed=  914  -> control fraction=0.724
+
+>>> sine_F1F2F3: PASS
+
+========================================================================
+SUMMARY
+========================================================================
+speech       PASS
+sine_F1      PASS
+sine_F2      PASS
+sine_F3      PASS
+sine_F1F2    PASS
+sine_F1F2F3  PASS
+
+report written to: /home/lokesh/DAIC-WOZ-Depression/outputs/metrics/feature_validation.json

@@ -1,0 +1,98 @@
+% =====================================================================================
+%  BTP End-Semester Presentation -- sample_2 (16:9, official navy + gold colours)
+%  pdfLaTeX / Overleaf.  Charts are pre-rendered images in figures/ (fast compile).
+%  Study A (Komal Singh): filled in.   Study B (Isha Singh): slides marked "TO BE FILLED".
+% =====================================================================================
+\documentclass[10pt,aspectratio=169,xcolor=table]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{FiraSans}   % modern presentation font (pdfLaTeX)
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- official palette: deep navy + gold, teal / crimson accents ----------
+\definecolor{bnavy}{RGB}{12,40,78}
+\definecolor{bgold}{RGB}{201,151,46}
+\definecolor{bgreen}{RGB}{18,112,102}
+\definecolor{bplum}{RGB}{96,64,150}
+\definecolor{bred}{RGB}{166,38,48}
+\definecolor{bgray}{RGB}{236,241,247}
+
+% ---------- look: full-width navy title bar, gold accents, page number only ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=bnavy}
+\setbeamercolor{frametitle}{bg=bnavy,fg=white}
+\setbeamercolor{framesubtitle}{fg=bgold!45!white}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamertemplate{frametitle}[default][left]
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamercolor{itemize item}{fg=bgold}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=bnavy,fg=white}
+\setbeamercolor{block body}{bg=bgray,fg=black}
+\setbeamercolor{block title alerted}{bg=bred,fg=white}
+\setbeamercolor{block body alerted}{bg=bgray,fg=black}
+\setbeamercolor{block title example}{bg=bgreen,fg=white}
+\setbeamercolor{block body example}{bg=bgray,fg=black}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+% thin gold line at the bottom of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}\useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+    \fill[bgold] (0,0) rectangle (\paperwidth,0.09cm);
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{\hfill{\color{bnavy}\scriptsize\bfseries\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.8em}}
+
+% ---------- helpers ----------
+\newcommand{\hg}[1]{\textcolor{bgreen}{\textbf{#1}}}
+\newcommand{\hp}[1]{\textcolor{bplum}{\textbf{#1}}}
+\newcommand{\hr}[1]{\textcolor{bred}{\textbf{#1}}}
+\newcommand{\studyA}{\textbf{Study A}}   % takes the colour of its surroundings (white in title bars)
+\newcommand{\studyB}{\textbf{Study B}}
+\newcommand{\goalbox}[2][0.7\textwidth]{%
+  \begin{tikzpicture}\node[fill=bgold!14, text width=#1, inner sep=6pt, align=left, font=\small] (gb)
+  {\textcolor{bnavy}{$\blacktriangleright$}~#2};\fill[bgold] (gb.north west) rectangle ([xshift=3pt]gb.south west);\end{tikzpicture}}
+\newcommand{\placeholderB}[1]{%
+  \vfill\begin{center}\fcolorbox{bred}{white}{\begin{minipage}{0.8\textwidth}\centering\vspace{1.2em}
+  {\large\textcolor{bred}{\textbf{STUDY B -- TO BE FILLED (Isha Singh)}}}\\[0.6em]
+  \small #1\vspace{1.2em}\end{minipage}}\end{center}\vfill}
+\tikzset{
+  box/.style ={rectangle, rounded corners=3pt, draw=bnavy, fill=bnavy!7, text width=#1, align=center,
+               font=\scriptsize, inner sep=3pt, minimum height=0.6cm},
+  box/.default=2.6cm,
+  dbox/.style={box=#1, fill=bnavy, text=white, font=\scriptsize\bfseries},
+  dbox/.default=2.6cm,
+  rbox/.style={box=#1, fill=bred!8, draw=bred},
+  rbox/.default=2.6cm,
+  gbox/.style={box=#1, fill=bgreen!10, draw=bgreen},
+  gbox/.default=2.6cm,
+  arr/.style ={-{Stealth[length=2mm]}, thick, bnavy},
+}
+
+\begin{document}
+
+% =====================================================================================
+%  sample_7 - REPLACES slide 14 'Differences from the Paper and Why (Study A)': last row (Paper's Table 2) removed
+% =====================================================================================
+\begin{frame}{Differences from the Paper and Why (\studyA)}
+  \vspace{0.4em}
+  \centering\small
+  \renewcommand{\arraystretch}{1.25}
+  \rowcolors{2}{white}{bgray}
+  \begin{tabular}{@{}p{3.6cm}p{9.2cm}@{}}
+    \rowcolor{bnavy}\textcolor{white}{\textbf{Difference}} & \textcolor{white}{\textbf{Why}}\\
+    Speaker encoder & authors' GE2E model is not public $\rightarrow$ used Resemblyzer\\
+    Training settings & optimiser, learning rate, epochs and model choice not reported\\
+    Segment count & cutting rule not described: 13\,364 vs 13\,386\\
+    Depression results & our models learn the speakers, not depression\\
+    F1(D) only in paper & can be high for a useless model $\rightarrow$ we added UAR\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\end{document}

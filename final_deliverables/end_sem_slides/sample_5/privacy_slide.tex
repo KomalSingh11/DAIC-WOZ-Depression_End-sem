@@ -1,0 +1,25 @@
+% =====================================================================================
+%  sample_5 - REPLACES slide 12 "Results (Study A): Are the Words and the Speaker Really Hidden?"
+%  A simple 2 x 2 picture: paper's test (green = hidden) vs our stronger test (red = not hidden).
+%  (same preamble / macros as sample_2: \hg, \hr, \goalbox, \studyA, colours)
+% =====================================================================================
+\begin{frame}{Results (\studyA): Is Sine-Wave Speech Really Private?}{The paper's test vs.\ our stronger test (sine-wave speech, 3 tones)}
+  \centering
+  \vspace{0.3em}
+  \begin{tikzpicture}[cell/.style={text width=4.6cm, minimum height=1.3cm, align=center, font=\small, rounded corners=3pt, inner sep=4pt}]
+    \node[font=\small\bfseries, bnavy] at (3.3,0.95) {Can a machine read the words?};
+    \node[font=\small\bfseries, bnavy] at (8.4,0.95) {Can it tell who is speaking?};
+    \node[font=\small\bfseries, bnavy, text width=2.2cm, align=right] at (-0.6,0) {Paper's test};
+    \node[font=\small\bfseries, bred, text width=2.2cm, align=right] at (-0.6,-1.6) {Our stronger test};
+    \node[cell, fill=bgreen!10, draw=bgreen] at (3.3,0)
+      {Old recogniser (Kaldi):\\ \textbf{98\,\%} of words wrong\\ \hg{Words hidden}};
+    \node[cell, fill=bgreen!10, draw=bgreen] at (8.4,0)
+      {Attacker trained on normal speech:\\ error \textbf{36--48\,\%} ($\approx$ guessing)\\ \hg{Speaker hidden}};
+    \node[cell, fill=bred!8, draw=bred] at (3.3,-1.6)
+      {Modern recogniser (Whisper):\\ \textbf{88.5\,\%} of words wrong\\ \hr{About 1 word in 10 comes back}};
+    \node[cell, fill=bred!8, draw=bred] at (8.4,-1.6)
+      {Attacker trained on sine-wave speech:\\ right person \textbf{40--71\,\%} of the time\\ \hr{Speaker found} (guessing: 0.5\,\%)};
+  \end{tikzpicture}\\[0.7em]
+  \goalbox[0.82\textwidth]{Sine-wave speech protects privacy \textbf{only against tools that were not trained for it}.}\\[0.3em]
+  {\scriptsize Words wrong = word error rate (100\,\% = nothing understood). Speaker error = EER (50\,\% = guessing).}
+\end{frame}
